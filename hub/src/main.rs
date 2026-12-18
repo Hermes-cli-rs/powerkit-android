@@ -8,13 +8,16 @@
 //!   POST `/run/<id>`        run action, HTML result page (browser form)
 //!   POST `/api/run/<id>`    run action, text/plain combined output (native Android app)
 //!
+//! Auth: `--token TOKEN` (or env `POWERKIT_HUB_TOKEN`) makes every route except
+//! `/health` require `X-Powerkit-Token: TOKEN` (or `?token=TOKEN`). No token
+//! configured keeps the original open behaviour.
+//!
 //! Every action is a fixed argv list of an installed Rust binary — this server
 //! never takes command text from the request, so the worst a stray form POST
 //! can do is trigger one of the maintenance commands listed here.
 
 use std::collections::HashMap;
 use std::env;
-use std::fs;
 use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
@@ -599,10 +602,43 @@ a{{display:inline-block;margin:14px 0 18px;padding:12px 20px;border-radius:12px;
 struct Request {
     method: String,
     path: String,
+    query: String,
     #[allow(dead_code)]
     headers: HashMap<String, String>,
     #[allow(dead_code)]
     body: Vec<u8>,
+}
+
+/// Token from `X-Powerkit-Token`, `Authorization: Bearer …`, or `?token=`.
+fn request_token(req: &Request) -> Option<String> {
+    if let Some(t) = req.headers.get("x-powerkit-token") {
+        if !t.is_empty() {
+            return Some(t.clone());
+        }
+    }
+    if let Some(a) = req.headers.get("authorization") {
+        if let Some(rest) = a.strip_prefix("Bearer ") {
+            let rest = rest.trim();
+            if !rest.is_empty() {
+                return Some(rest.to_string());
+            }
+        }
+    }
+    for pair in req.query.split('&') {
+        if let Some((k, v)) = pair.split_once('=') {
+            if k == "token" && !v.is_empty() {
+                return Some(v.to_string());
+            }
+        }
+    }
+    None
+}
+
+fn authorized(token: Option<&str>, req: &Request) -> bool {
+    match token {
+        None => true,
+        Some(expected) => request_token(req).as_deref() == Some(expected),
+    }
 }
 
 fn read_request(stream: &mut TcpStream) -> Option<Request> {
@@ -629,7 +665,11 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
     let first = lines.next()?;
     let mut parts = first.split_whitespace();
     let method = parts.next()?.to_string();
-    let path = parts.next()?.split('?').next()?.to_string();
+    let target = parts.next()?;
+    let (path, query) = match target.split_once('?') {
+        Some((p, q)) => (p.to_string(), q.to_string()),
+        None => (target.to_string(), String::new()),
+    };
     let mut headers = HashMap::new();
     for line in lines {
         if let Some((k, v)) = line.split_once(':') {
@@ -652,6 +692,7 @@ fn read_request(stream: &mut TcpStream) -> Option<Request> {
     Some(Request {
         method,
         path,
+        query,
         headers,
         body,
     })
@@ -671,7 +712,7 @@ fn respond(stream: &mut TcpStream, status: &str, content_type: &str, extra: &str
     let _ = stream.flush();
 }
 
-fn handle(mut stream: TcpStream, cache: &MutAvailability) {
+fn handle(mut stream: TcpStream, cache: &MutAvailability, token: Option<&str>) {
     let Some(req) = read_request(&mut stream) else {
         return;
     };
@@ -685,6 +726,17 @@ fn handle(mut stream: TcpStream, cache: &MutAvailability) {
             "text/plain; charset=utf-8",
             "",
             "ok\n",
+        );
+        return;
+    }
+
+    if !authorized(token, &req) {
+        respond(
+            &mut stream,
+            "401 Unauthorized",
+            "text/plain; charset=utf-8",
+            "",
+            "missing or wrong token (send X-Powerkit-Token or ?token=)\n",
         );
         return;
     }
@@ -788,6 +840,9 @@ fn handle(mut stream: TcpStream, cache: &MutAvailability) {
 fn main() {
     let mut bind = "0.0.0.0".to_string();
     let mut port: u16 = 8788;
+    let mut token = env::var("POWERKIT_HUB_TOKEN")
+        .ok()
+        .filter(|t| !t.is_empty());
     let mut args = env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -795,6 +850,13 @@ fn main() {
             "--port" => {
                 port = args.next().and_then(|v| v.parse().ok()).unwrap_or(8788);
             }
+            "--token" => match args.next() {
+                Some(v) if !v.is_empty() => token = Some(v),
+                _ => {
+                    eprintln!("powerkit-hub: --token needs a value");
+                    std::process::exit(2);
+                }
+            },
             "--list-actions" => {
                 for a in ACTIONS {
                     println!("{}\t{}\t{}", a.id, a.label, a.description);
@@ -802,8 +864,10 @@ fn main() {
                 return;
             }
             "-h" | "--help" => {
-                println!("powerkit-hub [--bind ADDR] [--port PORT]");
+                println!("powerkit-hub [--bind ADDR] [--port PORT] [--token TOKEN]");
                 println!("One-click Rust HTTP buttons for the Hermes Powerkit stack.");
+                println!("  --token TOKEN   Require X-Powerkit-Token header or ?token= on every route except /health");
+                println!("                  (or set POWERKIT_HUB_TOKEN; unset = open)");
                 println!("Routes: GET /, GET /health, GET /api/actions, GET /api/littlebit?status=1, POST /run/<id>, POST /api/run/<id>");
                 return;
             }
@@ -831,11 +895,52 @@ fn main() {
         match stream {
             Ok(s) => {
                 let cache = cache.clone();
-                thread::spawn(move || handle(s, &cache));
+                let token = token.clone();
+                thread::spawn(move || handle(s, &cache, token.as_deref()));
             }
             Err(e) => eprintln!("accept error: {e}"),
         }
     }
-    // Keep fs import used when --list-actions is extended later; silence dead-code.
-    let _ = fs::metadata("/");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn req(headers: &[(&str, &str)], query: &str) -> Request {
+        Request {
+            method: "GET".into(),
+            path: "/api/actions".into(),
+            query: query.into(),
+            headers: headers
+                .iter()
+                .map(|(k, v)| (k.to_ascii_lowercase(), v.to_string()))
+                .collect(),
+            body: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn no_token_configured_allows_everything() {
+        assert!(authorized(None, &req(&[], "")));
+        assert!(authorized(None, &req(&[("x-powerkit-token", "wrong")], "")));
+    }
+
+    #[test]
+    fn token_required_when_configured() {
+        let r = req(&[], "");
+        assert!(!authorized(Some("secret"), &r));
+        assert!(!authorized(Some("secret"), &req(&[("x-powerkit-token", "nope")], "")));
+        assert!(!authorized(Some("secret"), &req(&[("x-powerkit-token", "")], "")));
+        assert!(authorized(Some("secret"), &req(&[("x-powerkit-token", "secret")], "")));
+    }
+
+    #[test]
+    fn token_accepts_bearer_and_query() {
+        let bearer = req(&[("authorization", "Bearer secret")], "");
+        assert!(authorized(Some("secret"), &bearer));
+        assert!(authorized(Some("secret"), &req(&[], "status=1&token=secret")));
+        assert!(!authorized(Some("secret"), &req(&[], "status=1&token=other")));
+        assert!(!authorized(Some("secret"), &req(&[], "status=1")));
+    }
 }
