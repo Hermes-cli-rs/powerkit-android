@@ -2,6 +2,7 @@
 name = "powerkit-android"
 version = "0.1.0"
 edition = "2021"
+license = "MIT OR Apache-2.0"
 description = "Hermes Powerkit Android app: native egui buttons calling the Rust powerkit-hub"
 
 [lib]
