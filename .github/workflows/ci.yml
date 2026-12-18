@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rust:
+    name: rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            hub -> target
+            android -> target
+      - name: Format (hub)
+        run: cd hub && cargo fmt --all -- --check
+      - name: Format (android)
+        run: cd android && cargo fmt --all -- --check
+      - name: Clippy (hub, deny warnings)
+        run: cd hub && cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests (hub)
+        run: cd hub && cargo test --locked
+      - name: Release build (hub)
+        run: cd hub && cargo build --release --locked
+      - name: Clippy (android, deny warnings)
+        run: cd android && cargo clippy --locked --all-targets -- -D warnings
+      - name: Check (android lib)
+        run: cd android && cargo check --lib --locked
+      - name: Shell syntax
+        run: sh -n android/build-apk.sh

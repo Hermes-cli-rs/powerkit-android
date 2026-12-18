@@ -930,17 +930,32 @@ mod tests {
     fn token_required_when_configured() {
         let r = req(&[], "");
         assert!(!authorized(Some("secret"), &r));
-        assert!(!authorized(Some("secret"), &req(&[("x-powerkit-token", "nope")], "")));
-        assert!(!authorized(Some("secret"), &req(&[("x-powerkit-token", "")], "")));
-        assert!(authorized(Some("secret"), &req(&[("x-powerkit-token", "secret")], "")));
+        assert!(!authorized(
+            Some("secret"),
+            &req(&[("x-powerkit-token", "nope")], "")
+        ));
+        assert!(!authorized(
+            Some("secret"),
+            &req(&[("x-powerkit-token", "")], "")
+        ));
+        assert!(authorized(
+            Some("secret"),
+            &req(&[("x-powerkit-token", "secret")], "")
+        ));
     }
 
     #[test]
     fn token_accepts_bearer_and_query() {
         let bearer = req(&[("authorization", "Bearer secret")], "");
         assert!(authorized(Some("secret"), &bearer));
-        assert!(authorized(Some("secret"), &req(&[], "status=1&token=secret")));
-        assert!(!authorized(Some("secret"), &req(&[], "status=1&token=other")));
+        assert!(authorized(
+            Some("secret"),
+            &req(&[], "status=1&token=secret")
+        ));
+        assert!(!authorized(
+            Some("secret"),
+            &req(&[], "status=1&token=other")
+        ));
         assert!(!authorized(Some("secret"), &req(&[], "status=1")));
     }
 }

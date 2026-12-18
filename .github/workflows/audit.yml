@@ -1,0 +1,26 @@
+name: Audit
+# Cargo.lock against the RustSec advisory database for both crates. Vulnerabilities
+# fail the job; the weekly run catches advisories published after the last commit.
+on:
+  push:
+    branches: [main]
+    paths: [hub/Cargo.lock, hub/Cargo.toml, android/Cargo.lock, android/Cargo.toml, .github/workflows/audit.yml]
+  pull_request:
+    paths: [hub/Cargo.lock, hub/Cargo.toml, android/Cargo.lock, android/Cargo.toml, .github/workflows/audit.yml]
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cargo-audit:
+    name: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo install cargo-audit --locked --version 0.23.0
+      - name: Audit hub
+        run: cd hub && cargo audit
+      - name: Audit android
+        run: cd android && cargo audit
