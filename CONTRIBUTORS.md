@@ -2,7 +2,7 @@
 
 ## Author
 
-- **hunterlaidlawwork** — author and maintainer ([@hunterlaidlawwork](https://github.com/hunterlaidlawwork)).
+- **Hermes-cli-rs** — author and maintainer ([@Hermes-cli-rs](https://github.com/Hermes-cli-rs)).
 
 ## AI assistance
 
@@ -13,4 +13,4 @@ Agent profile with Hermes Powerkit.
 ## Upstream and dependencies
 
 Every repository, crate and upstream project this part uses is listed with its link and thanks to its
-creators in [README.md](README.md#credits). Part of the Hermes stack; the stack-wide gates live in [CONTRIBUTING.md](https://github.com/hunterlaidlawwork/hermes-stack/blob/main/CONTRIBUTING.md).
+creators in [README.md](README.md#credits). Part of the Hermes stack; the stack-wide gates live in [CONTRIBUTING.md](https://github.com/Hermes-cli-rs/hermes-stack/blob/main/CONTRIBUTING.md).
