@@ -8,7 +8,7 @@
 **One-click Powerkit buttons for the desktop and phone: a std-only Rust HTTP hub plus a native Rust/egui Android app.**
 
 [![Rust](https://img.shields.io/badge/rust-2021-orange?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](#license)
 [![platform](https://img.shields.io/badge/platform-Linux%20%2B%20Android-9aa7b4?style=flat-square&logo=linux&logoColor=white)](#requirements)
 [![Hermes](https://img.shields.io/badge/for-Hermes%20Agent-8a5cf6?style=flat-square)](https://hermes-agent.nousresearch.com/docs)
 [![Android](https://img.shields.io/badge/Android-native%20Rust%2Fegui-3ddc84?style=flat-square&logo=android&logoColor=white)](android/src/lib.rs)
@@ -217,7 +217,7 @@ arguments from the request). Stop it with `systemctl --user stop powerkit-hub.se
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT OR Apache-2.0 — see [LICENSE-MIT](LICENSE-MIT) and [LICENSE-APACHE](LICENSE-APACHE).
 
 ## Credits
 

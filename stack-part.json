@@ -51,6 +51,6 @@
     "hermes-tui-rs",
     "audit-agent-rs"
   ],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "repo": "https://github.com/hunterlaidlawwork/powerkit-android"
 }
