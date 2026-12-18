@@ -19,6 +19,14 @@
 
 ---
 
+## What this part is
+
+**What:** Two Rust pieces: powerkit-hub, a std-only HTTP server on port 8788 serving a big-button page and a JSON action API; and powerkit-android, a native egui Android app that renders those buttons and a Lobby Group screen.
+**Why:** Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.
+**Interfaces:** CLI `powerkit-hub --bind HOST --port 8788`, `powerkit-hub --list-actions`, `android/build-apk.sh`; HTTP `GET http://127.0.0.1:8788/health`, `GET http://127.0.0.1:8788/ (button page)`, `GET http://127.0.0.1:8788/api/actions`, `POST http://127.0.0.1:8788/run/<id>`; plugins Hermes Desktop Powerkit plugin (external glue in ~/.hermes/desktop-plugins/powerkit/plugin.js)
+**Health:** `curl -fsS http://127.0.0.1:8788/health`
+**Depends on:** hermes-powerkit, littlebit-hermes-rs, free-council-rs, lobby-multiplayer-rs, lobby-hub-rs · **Used by:** hermes-powerkit, hermes-tui-rs, audit-agent-rs · self-description: `stack-part.json`
+
 ## About
 
 Three pieces, all Rust where the logic lives:
