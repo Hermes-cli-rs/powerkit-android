@@ -1,0 +1,13 @@
+[package]
+name = "powerkit-hub"
+version = "0.1.0"
+edition = "2021"
+description = "One-click Rust HTTP hub for the Hermes Powerkit stack (desktop/Android buttons)"
+
+[[bin]]
+name = "powerkit-hub"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2
+strip = true

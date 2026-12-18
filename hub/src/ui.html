@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hermes Powerkit</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 16px 40px;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #16324a 0%, #0b1220 45%, #070b12 100%);
+    color: #e8eef7; min-height: 100vh;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 6px 0 2px; letter-spacing: -0.01em; }
+  .sub { color: #8fa3bd; font-size: 0.95rem; margin: 0 0 20px; line-height: 1.45; }
+  form { margin: 0 0 14px; }
+  button.action {
+    width: 100%; min-height: 72px; padding: 14px 18px; border-radius: 16px;
+    border: 1px solid #2b3d55; background: linear-gradient(180deg, #1a2940 0%, #142032 100%);
+    color: #f2f7ff; text-align: left; cursor: pointer; display: block;
+    transition: transform .05s ease, border-color .15s ease, background .15s ease;
+  }
+  button.action:active { transform: scale(0.985); }
+  button.action:hover { border-color: #4c8fd6; }
+  button.action[disabled] {
+    opacity: 0.45; cursor: not-allowed; border-style: dashed;
+  }
+  .label { font-size: 1.12rem; font-weight: 650; display: block; }
+  .desc { font-size: 0.86rem; color: #93a8c2; display: block; margin-top: 3px; }
+  .badge { float: right; font-size: 0.72rem; padding: 3px 8px; border-radius: 999px; margin-left: 10px;
+    background: #17452f; color: #7ee2a8; border: 1px solid #23653f; }
+  .badge.off { background: #402221; color: #f0a7a0; border-color: #6a3330; }
+  pre.out {
+    background: #0a111c; border: 1px solid #24354c; border-radius: 14px;
+    padding: 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+    font-size: 0.82rem; line-height: 1.45; color: #cfe0f3;
+  }
+  a.back {
+    display: inline-block; margin: 4px 0 18px; padding: 12px 20px; border-radius: 12px;
+    background: #22558c; color: #fff; text-decoration: none; font-weight: 600;
+  }
+  .ok { color: #7ee2a8; } .fail { color: #f0a7a0; }
+  section.tiny { margin: 26px 0 8px; padding-top: 16px; border-top: 1px solid #24354c; }
+  section.tiny h2 { font-size: 1.15rem; margin: 0 0 8px; }
+  section.tiny h3 { font-size: 0.95rem; margin: 14px 0 6px; color: #a9bdd6; font-weight: 600; }
+  .tiny-list { margin: 6px 0 0; padding-left: 18px; }
+  .tiny-list li { margin: 4px 0; font-size: 0.86rem; line-height: 1.45; }
+  .tiny-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 6px; }
+  .tiny-table th, .tiny-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1e2e43; word-break: break-word; }
+  .tiny-table th { color: #8fa3bd; font-weight: 600; }
+  footer { color: #64778f; font-size: 0.78rem; margin-top: 26px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hermes Powerkit</h1>
+  <p class="sub">One click runs the installed Rust tools. Results appear below when the command finishes.</p>
+  <!--ACTIONS-->
+  <!--TINY-->
+  <footer>powerkit-hub &middot; Rust button server on port 8788 &middot; same buttons live in Hermes Desktop, the desktop app and the Android app.</footer>
+</main>
+</body>
+</html>

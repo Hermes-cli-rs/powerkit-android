@@ -1,0 +1,20 @@
+[package]
+name = "powerkit-android"
+version = "0.1.0"
+edition = "2021"
+description = "Hermes Powerkit Android app: native egui buttons calling the Rust powerkit-hub"
+
+[lib]
+name = "powerkit_android"
+crate-type = ["cdylib"]
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "android-native-activity"] }
+egui = "0.38"
+winit = "0.30"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"

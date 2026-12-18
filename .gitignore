@@ -1,0 +1,14 @@
+/target
+**/target/
+android/build/
+android/**/build/
+*.apk
+*.idsig
+.gradle/
+local.properties
+*.keystore
+*.jks
+.env
+.env.*
+*.pem
+*.key
