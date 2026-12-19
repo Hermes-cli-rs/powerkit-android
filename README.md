@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/hero.svg" width="1200" alt="powerkit-android — one-click Powerkit buttons for desktop and phone">
+
 <pre>
 █▀█ █▀█ █░█░█ █▀▀ █▀█ █▄▀ █ ▀█▀
 █▀▀ █▄█ ▀▄▀▄▀ ██▄ █▀▄ █░█ █ ░█░
