@@ -30,6 +30,8 @@ mod jsonlite;
 use jsonlite::Value;
 
 const INDEX_HTML: &str = include_str!("ui.html");
+const FAVICON_ICO: &[u8] = include_bytes!("favicon.ico");
+const FAVICON_SVG: &[u8] = include_bytes!("favicon.svg");
 const RUN_TIMEOUT: Duration = Duration::from_secs(900);
 const PROBE_TTL: Duration = Duration::from_secs(10);
 const LITTLEBIT_TIMEOUT: Duration = Duration::from_secs(4);
@@ -579,6 +581,8 @@ fn result_page(action: &Action, res: &RunResult) -> String {
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon.ico">
 <style>
 body{{margin:0;padding:20px 16px;font-family:ui-sans-serif,system-ui,sans-serif;background:#0b1220;color:#e8eef7}}
 main{{max-width:720px;margin:0 auto}}
@@ -712,6 +716,16 @@ fn respond(stream: &mut TcpStream, status: &str, content_type: &str, extra: &str
     let _ = stream.flush();
 }
 
+fn respond_bytes(stream: &mut TcpStream, status: &str, content_type: &str, body: &[u8]) {
+    let head = format!(
+        "HTTP/1.1 {status}\r\nContent-Type: {content_type}\r\nContent-Length: {}\r\nConnection: close\r\nCache-Control: max-age=86400\r\n\r\n",
+        body.len()
+    );
+    let _ = stream.write_all(head.as_bytes());
+    let _ = stream.write_all(body);
+    let _ = stream.flush();
+}
+
 fn handle(mut stream: TcpStream, cache: &MutAvailability, token: Option<&str>) {
     let Some(req) = read_request(&mut stream) else {
         return;
@@ -727,6 +741,16 @@ fn handle(mut stream: TcpStream, cache: &MutAvailability, token: Option<&str>) {
             "",
             "ok\n",
         );
+        return;
+    }
+
+    if method == "GET" && path == "/favicon.ico" {
+        respond_bytes(&mut stream, "200 OK", "image/x-icon", FAVICON_ICO);
+        return;
+    }
+
+    if method == "GET" && path == "/favicon.svg" {
+        respond_bytes(&mut stream, "200 OK", "image/svg+xml", FAVICON_SVG);
         return;
     }
 

@@ -42,11 +42,20 @@ BUILD="${BUILD_DIR:-$APP/build}"
 rm -rf "$BUILD"
 mkdir -p "$BUILD/apk/lib/$ABI"
 
+RES="$APP/res"
+if [ -d "$RES" ]; then
+  echo "== aapt2 compile res"
+  "$BT/aapt2" compile --dir "$RES" -o "$BUILD/res.zip"
+fi
+
 echo "== aapt2 link"
+LINK_RES=()
+[ -f "$BUILD/res.zip" ] && LINK_RES=(-R "$BUILD/res.zip")
 "$BT/aapt2" link \
   -o "$BUILD/unsigned.apk" \
   -I "$PLATFORM_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
+  "${LINK_RES[@]}" \
   --auto-add-overlay
 
 echo "== package native library"
