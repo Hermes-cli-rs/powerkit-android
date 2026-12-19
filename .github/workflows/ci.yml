@@ -39,4 +39,4 @@ jobs:
       - name: Check (android lib)
         run: cd android && cargo check --lib --locked
       - name: Shell syntax
-        run: sh -n android/build-apk.sh
+        run: bash -n android/build-apk.sh
