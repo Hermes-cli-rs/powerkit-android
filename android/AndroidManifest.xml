@@ -9,7 +9,7 @@
 
     <application
         android:icon="@mipmap/ic_launcher"
-        android:label="Hermes Powerkit"
+        android:label="Lobotomy Labs Powerkit"
         android:hasCode="false"
         android:extractNativeLibs="true"
         android:allowBackup="false"

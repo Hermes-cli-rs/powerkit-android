@@ -3,14 +3,14 @@
   "name": "powerkit-android",
   "tagline": "One-click Powerkit buttons for the desktop and phone: a std-only Rust HTTP hub plus a native Rust/egui Android app.",
   "what_it_is": "Two Rust pieces: powerkit-hub, a std-only HTTP server on port 8788 serving a big-button page and a JSON action API; and powerkit-android, a native egui Android app that renders those buttons and a Lobby Group screen.",
-  "why_it_exists": "Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.",
+  "why_it_exists": "Makes installed stack actions reachable from a phone, a desktop page and the Lobotomy Labs Desktop plugin without typing commands, using fixed argv actions only.",
   "who_uses_it": [
     "desktop and phone users",
-    "Hermes Desktop Powerkit plugin",
-    "hermes-powerkit, hermes-tui-rs and audit-agent-rs health checks"
+    "Lobotomy Labs Desktop Powerkit plugin",
+    "lobotomy-powerkit, lobotomy-tui-rs and audit-agent-rs health checks"
   ],
   "inputs": [
-    "fixed argv calls to installed Rust CLIs (hermes-powerkit, free-council, littlebit)",
+    "fixed argv calls to installed Rust CLIs (lobotomy-powerkit, free-council, littlebit)",
     "POST /run/<id> or /api/run/<id>",
     "POST /ask to lobby-hub on 8790"
   ],
@@ -34,21 +34,21 @@
       "GET http://127.0.0.1:8788/api/littlebit?status=1"
     ],
     "plugins": [
-      "Hermes Desktop Powerkit plugin (external glue in ~/.hermes/desktop-plugins/powerkit/plugin.js)"
+      "Lobotomy Labs Desktop Powerkit plugin (external glue in ~/.lobotomy/desktop-plugins/powerkit/plugin.js)"
     ]
   },
   "health_check": "curl -fsS http://127.0.0.1:8788/health",
   "install": "cd hub && cargo build --release --locked && install -m755 target/release/powerkit-hub ~/.local/bin/powerkit-hub; ./android/build-apk.sh  # APK needs Android SDK + NDK 27",
   "depends_on": [
-    "hermes-powerkit",
-    "littlebit-hermes-rs",
+    "lobotomy-powerkit",
+    "littlebit-lobotomy-rs",
     "free-council-rs",
     "lobby-multiplayer-rs",
     "lobby-hub-rs"
   ],
   "used_by": [
-    "hermes-powerkit",
-    "hermes-tui-rs",
+    "lobotomy-powerkit",
+    "lobotomy-tui-rs",
     "audit-agent-rs"
   ],
   "license": "MIT OR Apache-2.0",

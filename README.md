@@ -13,7 +13,7 @@
 [![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue?style=flat-square)](#license)
 [![release](https://img.shields.io/github/v/release/Lobotomy-Labs/powerkit-android?style=flat-square&label=release)](https://github.com/Lobotomy-Labs/powerkit-android/releases)
 [![platform](https://img.shields.io/badge/platform-Linux%20%2B%20Android-9aa7b4?style=flat-square&logo=linux&logoColor=white)](#requirements)
-[![Hermes](https://img.shields.io/badge/for-Hermes%20Agent-8a5cf6?style=flat-square)](https://hermes-agent.nousresearch.com/docs)
+[![Lobotomy Labs](https://img.shields.io/badge/for-Lobotomy Labs%20Agent-8a5cf6?style=flat-square)](https://github.com/Lobotomy-Labs/lobotomy-stack)
 [![Android](https://img.shields.io/badge/Android-native%20Rust%2Fegui-3ddc84?style=flat-square&logo=android&logoColor=white)](android/src/lib.rs)
 
 <img src="docs/img/hero.png" width="860" alt="powerkit-hub button page with ready actions including knowledge, consolidate, usage, packs, doctor and Lobby Group">
@@ -25,10 +25,10 @@
 ## What this part is
 
 **What:** Two Rust pieces: powerkit-hub, a std-only HTTP server on port 8788 serving a big-button page and a JSON action API; and powerkit-android, a native egui Android app that renders those buttons and a Lobby Group screen.
-**Why:** Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.
-**Interfaces:** CLI `powerkit-hub --bind HOST --port 8788`, `powerkit-hub --list-actions`, `android/build-apk.sh`; HTTP `GET http://127.0.0.1:8788/health`, `GET http://127.0.0.1:8788/ (button page)`, `GET http://127.0.0.1:8788/api/actions`, `POST http://127.0.0.1:8788/run/<id>`; plugins Hermes Desktop Powerkit plugin (external glue in ~/.hermes/desktop-plugins/powerkit/plugin.js)
+**Why:** Makes installed stack actions reachable from a phone, a desktop page and the Lobotomy Labs Desktop plugin without typing commands, using fixed argv actions only.
+**Interfaces:** CLI `powerkit-hub --bind HOST --port 8788`, `powerkit-hub --list-actions`, `android/build-apk.sh`; HTTP `GET http://127.0.0.1:8788/health`, `GET http://127.0.0.1:8788/ (button page)`, `GET http://127.0.0.1:8788/api/actions`, `POST http://127.0.0.1:8788/run/<id>`; plugins Lobotomy Labs Desktop Powerkit plugin (external glue in ~/.lobotomy/desktop-plugins/powerkit/plugin.js)
 **Health:** `curl -fsS http://127.0.0.1:8788/health`
-**Depends on:** hermes-powerkit, littlebit-hermes-rs, free-council-rs, lobby-multiplayer-rs, lobby-hub-rs · **Used by:** hermes-powerkit, hermes-tui-rs, audit-agent-rs · self-description: `stack-part.json`
+**Depends on:** lobotomy-powerkit, littlebit-lobotomy-rs, free-council-rs, lobby-multiplayer-rs, lobby-hub-rs · **Used by:** lobotomy-powerkit, lobotomy-tui-rs, audit-agent-rs · self-description: `stack-part.json`
 
 
 <!-- STACK:AUTO:START stack -->
@@ -41,51 +41,31 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 
 | Part | Role |
 |---|---|
-<<<<<<< HEAD
-| [hermes-powerkit](https://github.com/Lobotomy-Labs/hermes-powerkit) | setup and control plane |
-| [littlebit-hermes-rs](https://github.com/Lobotomy-Labs/littlebit-hermes-rs) | local skill runtime and tiny models |
+| [lobotomy-powerkit](https://github.com/Lobotomy-Labs/lobotomy-powerkit) | setup and control plane |
+| [littlebit-lobotomy-rs](https://github.com/Lobotomy-Labs/littlebit-lobotomy-rs) | local skill runtime and tiny models |
 | [lobby-multiplayer-rs](https://github.com/Lobotomy-Labs/lobby-multiplayer-rs) | multi-agent build board and group council |
 | [free-council-rs](https://github.com/Lobotomy-Labs/free-council-rs) | free LLM tracker, key page and councils |
 | [lobby-hub-rs](https://github.com/Lobotomy-Labs/lobby-hub-rs) | group-question HTTP hub |
-| [hermes-tui-rs](https://github.com/Lobotomy-Labs/hermes-tui-rs) | terminal front-end |
+| [lobotomy-tui-rs](https://github.com/Lobotomy-Labs/lobotomy-tui-rs) | terminal front-end |
 | [researcher-loop-rs](https://github.com/Lobotomy-Labs/researcher-loop-rs) | free research worker feeding LittleBit |
 | [audit-agent-rs](https://github.com/Lobotomy-Labs/audit-agent-rs) | repo and stack audit CLI |
 | [powerkit-android](https://github.com/Lobotomy-Labs/powerkit-android) | one-click hub and Android app |
 | [bot-avatars-rs](https://github.com/Lobotomy-Labs/bot-avatars-rs) | procedural + realistic-anime avatar generator |
 | [platform-dev-rs](https://github.com/Lobotomy-Labs/platform-dev-rs) | multi-platform dev, emulation and phone CLI + skills + plugin |
-| [config-ref-rs](https://github.com/Lobotomy-Labs/config-ref-rs) | agent CLI (Claude Code) config interop and inspector |
+| [config-ref-rs](https://github.com/Lobotomy-Labs/config-ref-rs) | agent CLI config interop and inspector |
 | [license-guard-rs](https://github.com/Lobotomy-Labs/license-guard-rs) | licence policy check and licence-writing CLI + skill |
 | [host-exec-rs](https://github.com/Lobotomy-Labs/host-exec-rs) | token-gated loopback host-command bridge |
 | [agent-cli-rs](https://github.com/Lobotomy-Labs/agent-cli-rs) | clean-room agentic coding CLI |
 | [imgrid-rs](https://github.com/Lobotomy-Labs/imgrid-rs) | image-grid cut/pack and text-to-PNG token savings CLI + skill |
-=======
-| [hermes-powerkit](https://github.com/lobotomy-labs/hermes-powerkit) | setup and control plane |
-| [littlebit-hermes-rs](https://github.com/lobotomy-labs/littlebit-hermes-rs) | local skill runtime and tiny models |
-| [lobby-multiplayer-rs](https://github.com/lobotomy-labs/lobby-multiplayer-rs) | multi-agent build board and group council |
-| [free-council-rs](https://github.com/lobotomy-labs/free-council-rs) | free LLM tracker, key page and councils |
-| [lobby-hub-rs](https://github.com/lobotomy-labs/lobby-hub-rs) | group-question HTTP hub |
-| [hermes-tui-rs](https://github.com/lobotomy-labs/hermes-tui-rs) | terminal front-end |
-| [researcher-loop-rs](https://github.com/lobotomy-labs/researcher-loop-rs) | free research worker feeding LittleBit |
-| [audit-agent-rs](https://github.com/lobotomy-labs/audit-agent-rs) | repo and stack audit CLI |
-| [powerkit-android](https://github.com/lobotomy-labs/powerkit-android) | one-click hub and Android app |
-| [bot-avatars-rs](https://github.com/lobotomy-labs/bot-avatars-rs) | procedural + photoreal avatar generator |
-| [platform-dev-rs](https://github.com/lobotomy-labs/platform-dev-rs) | multi-platform dev and emulation CLI + skills |
-| [config-ref-rs](https://github.com/lobotomy-labs/config-ref-rs) | agent CLI (Claude Code) config interop and inspector |
-| [license-guard-rs](https://github.com/lobotomy-labs/license-guard-rs) | licence policy check and licence-writing CLI + skill |
-| [host-exec-rs](https://github.com/lobotomy-labs/host-exec-rs) | token-gated loopback host-command bridge |
-| [agent-cli-rs](https://github.com/lobotomy-labs/agent-cli-rs) | clean-room agentic coding CLI |
-| [imgrid-rs](https://github.com/lobotomy-labs/imgrid-rs) | image-grid cut/pack and text-to-PNG token savings CLI + skill |
->>>>>>> c60ff68 (Rename Lobotomy-Labs to Lobotomy-Labs)
 | triad-forge-rs | self-authorized security testing (web DAST, SAST sinks, LLM probes, AI-defense adversary) + SARIF and fix queue |
 | secure-tree-rs | repo inventory, git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening CLI + skill |
 | ciphersphere-rs | encrypted messaging core: identities, sealed envelopes, encrypted group state, local blind relay |
 | ballast-rs | investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes |
-| jarvis-vr-rs | voice assistant core, VR client protocol hub and installable WebXR app for Hermes |
+| jarvis-vr-rs | voice assistant core, VR client protocol hub and installable WebXR app for Lobotomy Labs |
 | demiurge-rs | Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue, storefront serve/export, egui floor window |
 | announce-rs | release announcer for X and LinkedIn |
 | oldpy-rs | parity smoke test |
-| hermes-port-rs | port a machine's prior AI setup into Hermes — scan, plan, safe apply, Rust rebuild plans |
-<<<<<<< HEAD
+| lobotomy-port-rs | port a machine's prior AI setup into Lobotomy Labs — scan, plan, safe apply, Rust rebuild plans |
 | [artbridge-rs](https://github.com/Lobotomy-Labs/artbridge-rs) | bridge and control client for 19 installed design apps |
 | [token-spend-rs](https://github.com/Lobotomy-Labs/token-spend-rs) | token cost and spend analysis |
 | [errfix-rs](https://github.com/Lobotomy-Labs/errfix-rs) | report errors and fix them |
@@ -93,8 +73,8 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 | [lane-router-rs](https://github.com/Lobotomy-Labs/lane-router-rs) | lane router: work category -> model chain, reasoning effort, fallback and picker |
 | [dag-run-rs](https://github.com/Lobotomy-Labs/dag-run-rs) | DAG node runs: goal -> graph of nodes, parallel ready nodes, write-scope isolation, repair and verify |
 | [skill-router-rs](https://github.com/Lobotomy-Labs/skill-router-rs) | skill router: index the shared skill library and route a task to the expert skills that fit |
-| [hermes-parity-rs](https://github.com/Lobotomy-Labs/hermes-parity-rs) | parity agent group: capability snapshot, parity matrix across every Hermes version, per-version builder agents, check/build/release, timer |
-| [hermes-backup-rs](https://github.com/Lobotomy-Labs/hermes-backup-rs) | profile backup, verify and restore |
+| [lobotomy-parity-rs](https://github.com/Lobotomy-Labs/lobotomy-parity-rs) | parity agent group: capability snapshot, parity matrix across every Lobotomy Labs version, per-version builder agents, check/build/release, timer |
+| [lobotomy-backup-rs](https://github.com/Lobotomy-Labs/lobotomy-backup-rs) | profile backup, verify and restore |
 | [skill-review-rs](https://github.com/Lobotomy-Labs/skill-review-rs) | skill revision review, approve, rollback, protect |
 | [gateway-trust-rs](https://github.com/Lobotomy-Labs/gateway-trust-rs) | gateway TLS pinning and credential hygiene audit |
 | [context-meter-rs](https://github.com/Lobotomy-Labs/context-meter-rs) | chat context usage estimate and compaction planner |
@@ -102,15 +82,6 @@ Everything is Rust: one binary per job, egui for GUIs, no Python/Node runtimes i
 - **How it works together:** [HOW-IT-WORKS.md](https://github.com/Lobotomy-Labs/lobotomy-stack/blob/main/HOW-IT-WORKS.md)
 - **Stack manifest:** [stack.json](https://github.com/Lobotomy-Labs/lobotomy-stack/blob/main/stack.json) · stack version `0.5.0` · this part `powerkit-android` (commit record lives in stack.json, not here: a part README citing its own commit hash can never be committed in sync)
 - **Self-description:** `stack-part.json` · **Canonical excerpt:** [POSITIONING.md](https://github.com/Lobotomy-Labs/lobotomy-stack/blob/main/POSITIONING.md)
-=======
-| [artbridge-rs](https://github.com/lobotomy-labs/artbridge-rs) | bridge and control client for 19 installed design apps |
-| [token-spend-rs](https://github.com/lobotomy-labs/token-spend-rs) | token cost and spend analysis |
-| [errfix-rs](https://github.com/lobotomy-labs/errfix-rs) | report errors and fix them |
-
-- **How it works together:** [HOW-IT-WORKS.md](https://github.com/lobotomy-labs/lobotomy-stack/blob/main/HOW-IT-WORKS.md)
-- **Stack manifest:** [stack.json](https://github.com/lobotomy-labs/lobotomy-stack/blob/main/stack.json) · stack version `0.2.0` · this part `powerkit-android` synced from commit `457faeb`
-- **Self-description:** `stack-part.json` · **Canonical excerpt:** [POSITIONING.md](https://github.com/lobotomy-labs/lobotomy-stack/blob/main/POSITIONING.md)
->>>>>>> c60ff68 (Rename Lobotomy-Labs to Lobotomy-Labs)
 <!-- STACK:AUTO:END stack -->
 
 ## About
@@ -120,7 +91,7 @@ Three pieces, all Rust where the logic lives:
 1. **`hub/` — `powerkit-hub`** (Rust, std only, no crates): tiny HTTP server on port `8788`.
    Serves a mobile-friendly page of big plain-form buttons (`POST /run/<id>`) and a text API
    (`GET /api/actions`, `GET /api/littlebit?status=1`, `POST /api/run/<id>`) used by the Android app. Each button runs a fixed
-   argv list of the installed Rust CLI tools (`hermes-powerkit`, `free-council`) and shows the
+   argv list of the installed Rust CLI tools (`lobotomy-powerkit`, `free-council`) and shows the
    real stdout+stderr. No request ever supplies command text. The HTML page also renders a
    **Tiny models** section (compound packs + seats from `littlebit compound list --json` /
    `multi status --json`, 4 s timeout per command).
@@ -129,11 +100,11 @@ Three pieces, all Rust where the logic lives:
    from the hub and renders big one-tap buttons; output appears under the buttons. Host/port fields
    are editable (default `127.0.0.1:8788`; set the hub machine's LAN or tailnet IP on the phone).
    It also includes a **Lobby Group** screen that posts a question to `lobby-hub` on port `8790`.
-3. **Hermes Desktop glue** (outside this repo):
-   - `~/.hermes/desktop-plugins/powerkit/plugin.js` — SDK-only plugin: sidebar nav row + route
+3. **Lobotomy Labs Desktop glue** (outside this repo):
+   - `~/.lobotomy/desktop-plugins/powerkit/plugin.js` — SDK-only plugin: sidebar nav row + route
      `/powerkit` (page embedding the hub page in a `SandboxedFrame`), status-bar chip, ⌘K command.
-   - `~/.local/share/applications/hermes-powerkit.desktop` — launches the powerkit egui app
-     (`hermes-powerkit gui`), which has its own one-click buttons and token graph.
+   - `~/.local/share/applications/lobotomy-powerkit.desktop` — launches the powerkit egui app
+     (`lobotomy-powerkit gui`), which has its own one-click buttons and token graph.
    - `~/.config/systemd/user/powerkit-hub.service` — keeps the hub running on `0.0.0.0:8788`.
 
 ## Quick start
@@ -178,10 +149,10 @@ overrides `~/.android/debug.keystore`). No Gradle, no Java sources, no Python.
 
 ## How to reach the buttons
 
-- **Hermes Desktop app**: sidebar row **Powerkit** (⚡ icon) → page with the big buttons; or bottom
+- **Lobotomy Labs Desktop app**: sidebar row **Powerkit** (⚡ icon) → page with the big buttons; or bottom
   status-bar chip **⚡ Powerkit**; or ⌘K → `Powerkit: Open one-click buttons`.
-- **Desktop (egui)**: app menu **Hermes Powerkit**.
-- **Android**: **Hermes Powerkit** app (`dev.hunter.powerkit`). Set Host to the hub machine's
+- **Desktop (egui)**: app menu **Lobotomy Labs Powerkit**.
+- **Android**: **Lobotomy Labs Powerkit** app (`dev.hunter.powerkit`). Set Host to the hub machine's
   LAN or Tailscale address and tap **Refresh buttons**.
 - **Phone browser (PWA-ish page)**: `http://<hub-host>:8788/`. Plain HTML + form POST buttons, no JS.
 
@@ -189,24 +160,24 @@ overrides `~/.android/debug.keystore`). No Gradle, no Java sources, no Python.
 
 | id | runs | purpose |
 |----|------|---------|
-| `knowledge` | `hermes-powerkit knowledge ingest -y` | compressed local knowledge base |
-| `consolidate` | `hermes-powerkit consolidate -y` | merge skills + refresh KB index |
-| `usage` | `hermes-powerkit usage` | token/cost report + compression savings |
-| `packs` | `hermes-powerkit littlebit-packs -y` | per-profile local-model packs |
-| `verify-models` | `hermes-powerkit verify-models` | audit gate for local models |
-| `sync-souls` | `hermes-powerkit sync-souls -y` | rebase profile SOULs on default |
-| `organize-skills` | `hermes-powerkit organize-skills -y` | category folders for shared skills |
+| `knowledge` | `lobotomy-powerkit knowledge ingest -y` | compressed local knowledge base |
+| `consolidate` | `lobotomy-powerkit consolidate -y` | merge skills + refresh KB index |
+| `usage` | `lobotomy-powerkit usage` | token/cost report + compression savings |
+| `packs` | `lobotomy-powerkit littlebit-packs -y` | per-profile local-model packs |
+| `verify-models` | `lobotomy-powerkit verify-models` | audit gate for local models |
+| `sync-souls` | `lobotomy-powerkit sync-souls -y` | rebase profile SOULs on default |
+| `organize-skills` | `lobotomy-powerkit organize-skills -y` | category folders for shared skills |
 | `free-council` | `free-council daily` | refresh free models + today's suggestions |
 | `council-seats` | `free-council seats list` | ready/keyless seats |
-| `doctor` | `hermes-powerkit doctor -y` | tool/config/LSP/plugin/tiny/stack checks |
-| `tiny-status` | `hermes-powerkit tiny status` | **Tiny models** — compound packs + seats + pack verify |
-| `small-models-report` | `hermes-powerkit tiny status --json` | same as JSON (compound packs, seats, pack verify) |
+| `doctor` | `lobotomy-powerkit doctor -y` | tool/config/LSP/plugin/tiny/stack checks |
+| `tiny-status` | `lobotomy-powerkit tiny status` | **Tiny models** — compound packs + seats + pack verify |
+| `small-models-report` | `lobotomy-powerkit tiny status --json` | same as JSON (compound packs, seats, pack verify) |
 
 The compound/seats section on the HTML page calls `littlebit compound list --json` and
 `littlebit multi status --json` with a 4 s timeout; `GET /api/littlebit?status=1` returns the same
 data as JSON (`ok`, `littlebit`, `compounds`, `packs_dir`, `seats`, `state_file`, `count`,
 `up_count`, `errors`). Start/stop actions are intentionally not on the hub: seat start needs a
-model path, so use `hermes-powerkit tiny seats start --seat name=/path/model.gguf[:port]`
+model path, so use `lobotomy-powerkit tiny seats start --seat name=/path/model.gguf[:port]`
 (CLI or egui app).
 
 Buttons whose binary or subcommand is missing show a grey `not installed` state (probed via
@@ -218,7 +189,7 @@ Buttons whose binary or subcommand is missing show a grey `not installed` state 
 |---|---|---|
 | `hub/` (`powerkit-hub`) | Rust std only | HTTP server on `:8788`: button page, `/health`, `/api/actions`, `/api/run/<id>`, `/api/littlebit` |
 | `android/` (`powerkit-android`) | Rust + egui/eframe + winit | Native Android app (cdylib + `NativeActivity`), buttons + Lobby Group screens |
-| `hermes-powerkit` | Rust CLI | Commands behind the buttons (`knowledge`, `consolidate`, `usage`, `packs`, `doctor`, …) |
+| `lobotomy-powerkit` | Rust CLI | Commands behind the buttons (`knowledge`, `consolidate`, `usage`, `packs`, `doctor`, …) |
 | `free-council` | Rust CLI | Daily free-model refresh and ready-seat list |
 | `littlebit` | Rust CLI | Compound packs and multi-seat status shown in the Tiny models section |
 | `lobby-hub` | Rust server (`:8790`) | Group-ask backend used by the Lobby Group screen |
@@ -229,7 +200,7 @@ Buttons whose binary or subcommand is missing show a grey `not installed` state 
 - **Android build**: Rust stable with the `aarch64-linux-android` target, Android SDK with
   build-tools (`aapt2`, `zipalign`, `apksigner`) and a platform `android.jar`, NDK 27 with clang,
   `zip`, `adb` for installing, and a debug keystore (`keytool`).
-- Optional: `hermes-powerkit`, `free-council` and `littlebit` on `PATH` for live buttons.
+- Optional: `lobotomy-powerkit`, `free-council` and `littlebit` on `PATH` for live buttons.
 
 ## Tests
 
@@ -274,7 +245,7 @@ Thank you to everyone whose work this part stands on.
 **Upstream and inspiration**
 
 - **Rust, Cargo, clippy and rustfmt** — the Rust Project Developers and contributors (rust-lang.org); everything here is Rust.
-- [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — the Hermes Agent gateway, CLI, protocol and docs this part plugs into; thank you to Nous Research and every Hermes contributor.
+- See [CREDITS.md](CREDITS.md) for upstream and AI assistance acknowledgements.
 - [lobotomy-labs/lobotomy-stack](https://github.com/lobotomy-labs/lobotomy-stack) — the umbrella manifest, install order and stack contract this part lives in; thank you, Hunter.
 
 **Direct dependencies** (`Cargo.toml`; versions from `Cargo.lock`)
@@ -293,7 +264,7 @@ NDK build tools and `adb` from the Android Open Source Project (Google) — than
 README presentation inspired by [@noname-tools/noname](https://github.com/noname-tools/noname).
 Not affiliated.
 
-**AI-assisted:** Anthropic Claude via the Claude Code CLI (`claude -p`), OpenAI Codex CLI (`codex exec`), and DeepSeek (`deepseek/deepseek-v4.1-flash-1214` via OpenRouter) for delegated parts — run under the Hermes Agent profile and Hermes Powerkit tooling. Thank you to Anthropic, OpenAI, DeepSeek and Nous Research.
+<!-- AI assistance details moved to CREDITS.md -->
 
 People and roles: [CONTRIBUTORS.md](CONTRIBUTORS.md).
 

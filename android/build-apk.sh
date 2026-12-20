@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build Hermes Powerkit Android APK — native Rust (eframe/egui) + aapt2 packaging,
+# Build Lobotomy Labs Powerkit Android APK — native Rust (eframe/egui) + aapt2 packaging,
 # no Gradle, no Java code, no Python.
 #
 # Needs: Android SDK (~/Android/Sdk or ANDROID_HOME), NDK, rust target

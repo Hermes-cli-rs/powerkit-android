@@ -1,4 +1,4 @@
-//! Hermes Powerkit Android app — native Rust/egui UI with two screens:
+//! Lobotomy Labs Powerkit Android app — native Rust/egui UI with two screens:
 //!  - Buttons: POSTs to the companion Rust `powerkit-hub` (default :8788).
 //!  - Lobby Group: POSTs a question to the Rust `lobby-hub` (:8790) and shows
 //!    the group answer summary + receipt path.
@@ -436,7 +436,7 @@ impl eframe::App for App {
                     self.screen = Screen::Lobby;
                 }
                 ui.label(
-                    egui::RichText::new("Hermes Powerkit")
+                    egui::RichText::new("Lobotomy Labs Powerkit")
                         .size(13.0)
                         .color(egui::Color32::from_rgb(147, 168, 194)),
                 );
@@ -452,7 +452,7 @@ impl eframe::App for App {
 
 impl App {
     fn buttons_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
-        ui.heading(egui::RichText::new("Hermes Powerkit").size(26.0));
+        ui.heading(egui::RichText::new("Lobotomy Labs Powerkit").size(26.0));
         ui.label("One tap runs the installed Rust tools; output shows below.");
         ui.add_space(8.0);
         ui.horizontal(|ui| {
@@ -521,7 +521,7 @@ impl App {
 
     fn lobby_ui(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         ui.heading(egui::RichText::new("Lobby Group").size(26.0));
-        ui.label("Ask a group of Hermes profiles; the Rust lobby-hub runs lobby group ask.");
+        ui.label("Ask a group of Lobotomy Labs profiles; the Rust lobby-hub runs lobby group ask.");
         ui.add_space(6.0);
         ui.horizontal(|ui| {
             ui.label("Host");
@@ -631,7 +631,7 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         ..Default::default()
     };
     let _ = eframe::run_native(
-        "Hermes Powerkit",
+        "Lobotomy Labs Powerkit",
         options,
         Box::new(|cc| Ok(Box::new(App::new(cc)))),
     );

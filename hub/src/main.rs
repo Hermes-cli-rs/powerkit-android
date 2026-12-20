@@ -1,4 +1,4 @@
-//! powerkit-hub — tiny std-only Rust HTTP server that gives the Hermes Powerkit
+//! powerkit-hub — tiny std-only Rust HTTP server that gives the Lobotomy Labs Powerkit
 //! stack one-click buttons on desktop and phone.
 //!
 //! Routes:
@@ -54,49 +54,49 @@ const ACTIONS: &[Action] = &[
         id: "knowledge",
         label: "Build knowledge base",
         description: "Ingest + gzip local docs, dedupe by SHA-256, write the searchable index",
-        candidates: &[&["hermes-powerkit", "knowledge", "ingest", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "knowledge", "ingest", "-y"]],
         probe_help: true,
     },
     Action {
         id: "consolidate",
         label: "Consolidate skills + KB index",
         description: "Merge skill libraries, fold LESSONS.md into skill bodies, refresh knowledge-base.md",
-        candidates: &[&["hermes-powerkit", "consolidate", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "consolidate", "-y"]],
         probe_help: true,
     },
     Action {
         id: "usage",
         label: "Token usage report",
-        description: "Per-day tokens/cost from Hermes state DBs + knowledge compression savings",
-        candidates: &[&["hermes-powerkit", "usage"]],
+        description: "Per-day tokens/cost from Lobotomy Labs state DBs + knowledge compression savings",
+        candidates: &[&["lobotomy-powerkit", "usage"]],
         probe_help: true,
     },
     Action {
         id: "packs",
         label: "Build local-model packs",
         description: "LittleBit pack per kept profile + default, verified under ~/.local/share/littlebit/packs",
-        candidates: &[&["hermes-powerkit", "littlebit-packs", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "littlebit-packs", "-y"]],
         probe_help: true,
     },
     Action {
         id: "verify-models",
         label: "Verify local models",
         description: "littlebit packs verify + per-profile status; fails on any pack not ok",
-        candidates: &[&["hermes-powerkit", "verify-models"]],
+        candidates: &[&["lobotomy-powerkit", "verify-models"]],
         probe_help: true,
     },
     Action {
         id: "sync-souls",
         label: "Sync SOULs",
         description: "Rebase every profile's SOUL.md on the default SOUL (custom SOULs untouched)",
-        candidates: &[&["hermes-powerkit", "sync-souls", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "sync-souls", "-y"]],
         probe_help: true,
     },
     Action {
         id: "organize-skills",
         label: "Organize skills",
         description: "File every shared-library skill under its category folder",
-        candidates: &[&["hermes-powerkit", "organize-skills", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "organize-skills", "-y"]],
         probe_help: true,
     },
     Action {
@@ -117,21 +117,21 @@ const ACTIONS: &[Action] = &[
         id: "doctor",
         label: "Doctor",
         description: "Check tools, config, LSP, plugins, researcher, noname, tiny models and stack status",
-        candidates: &[&["hermes-powerkit", "doctor", "-y"]],
+        candidates: &[&["lobotomy-powerkit", "doctor", "-y"]],
         probe_help: true,
     },
     Action {
         id: "tiny-status",
         label: "Tiny models",
         description: "Compound packs + multi-seat runtime status (LittleBit compound list + multi status)",
-        candidates: &[&["hermes-powerkit", "tiny", "status"]],
+        candidates: &[&["lobotomy-powerkit", "tiny", "status"]],
         probe_help: true,
     },
     Action {
         id: "small-models-report",
         label: "Small models report",
         description: "Tiny models status as JSON: compound packs, seats, pack verify",
-        candidates: &[&["hermes-powerkit", "tiny", "status", "--json"]],
+        candidates: &[&["lobotomy-powerkit", "tiny", "status", "--json"]],
         probe_help: true,
     },
 ];
@@ -145,7 +145,7 @@ fn extra_path_dirs() -> Vec<PathBuf> {
     if let Some(home) = env::var_os("HOME").map(PathBuf::from) {
         dirs.push(home.join(".local/bin"));
         dirs.push(home.join(".cargo/bin"));
-        dirs.push(home.join(".hermes/tools"));
+        dirs.push(home.join(".lobotomy/tools"));
     }
     if let Some(path) = env::var_os("PATH") {
         dirs.extend(env::split_paths(&path));
@@ -889,7 +889,7 @@ fn main() {
             }
             "-h" | "--help" => {
                 println!("powerkit-hub [--bind ADDR] [--port PORT] [--token TOKEN]");
-                println!("One-click Rust HTTP buttons for the Hermes Powerkit stack.");
+                println!("One-click Rust HTTP buttons for the Lobotomy Labs Powerkit stack.");
                 println!("  --token TOKEN   Require X-Powerkit-Token header or ?token= on every route except /health");
                 println!("                  (or set POWERKIT_HUB_TOKEN; unset = open)");
                 println!("Routes: GET /, GET /health, GET /api/actions, GET /api/littlebit?status=1, POST /run/<id>, POST /api/run/<id>");

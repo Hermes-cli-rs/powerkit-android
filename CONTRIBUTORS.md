@@ -4,11 +4,7 @@
 
 - **Lobotomy-Labs** — author and maintainer ([@Lobotomy-Labs](https://github.com/Lobotomy-Labs)).
 
-## AI assistance
-
-Built with the Hermes agent stack; AI assistance: Anthropic Claude (via the Claude Code CLI), OpenAI Codex
-(CLI), DeepSeek (`deepseek/deepseek-v4.1-flash-1214`, via OpenRouter) for delegated parts, and the Hermes
-Agent profile with Hermes Powerkit.
+Built with the Lobotomy Labs agent stack.
 
 ## Upstream and dependencies
 
